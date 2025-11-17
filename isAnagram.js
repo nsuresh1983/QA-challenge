@@ -1,45 +1,118 @@
-// isAnagram.js
-// Simple isAnagram implementation with optional policies
-function normalizeString(s, options = {}) {
-  if (s === null || s === undefined) return '';
-  let out = String(s);
-  if (options.ignoreCase) out = out.toLowerCase();
-  if (options.ignoreWhitespace) out = out.replace(/\s+/g, '');
-  if (options.normalizeUnicode) out = out.normalize('NFC');
-  return out;
-}
+const WHITESPACE_PATTERN = /\s+/g;
 
-function charFrequencyMap(str) {
-  const map = new Map();
-  for (const ch of str) {
-    map.set(ch, (map.get(ch) || 0) + 1);
-  }
-  return map;
+const DEFAULT_OPTIONS = Object.freeze({
+  ignoreCase: false,
+  ignoreWhitespace: false,
+  normalizeUnicode: false,
+});
+
+/**
+ * Return a safe string representation for downstream transforms.
+ * @param {*} candidate
+ * @returns {string}
+ */
+function coerceToString(candidate) {
+  if (candidate === null || candidate === undefined) return '';
+  
+  return String(candidate);
 }
 
 /**
- * Return true if `a` and `b` are anagrams (same characters with the same multiplicities).
- * Defaults: case-sensitive; whitespace and punctuation count as characters.
- * Options supported: { ignoreCase, ignoreWhitespace, normalizeUnicode }
+ * Normalize option flags while preventing mutation of defaults.
+ * @param {object} options
+ * @returns {{ignoreCase:boolean, ignoreWhitespace:boolean, normalizeUnicode:boolean}}
  */
-function isAnagram(a, b, options = {}) {
-  const s1 = normalizeString(a, options);
-  const s2 = normalizeString(b, options);
-
-  if (s1.length !== s2.length) return false;
-
-  const m1 = charFrequencyMap(s1);
-  const m2 = charFrequencyMap(s2);
-
-  if (m1.size !== m2.size) return false;
-
-  for (const [k, v] of m1.entries()) {
-    if (m2.get(k) !== v) return false;
+function normalizeOptions(options) {
+  if (!options || typeof options !== 'object') {
+    return DEFAULT_OPTIONS;
   }
+
+  return {
+    ignoreCase: Boolean(options.ignoreCase),
+    ignoreWhitespace: Boolean(options.ignoreWhitespace),
+    normalizeUnicode: Boolean(options.normalizeUnicode),
+  };
+}
+
+/**
+ * Apply case/whitespace/unicode policies to a candidate string.
+ * @param {*} input
+ * @param {ReturnType<typeof normalizeOptions>} options
+ * @returns {string}
+ */
+function transformCandidate(input, options) {
+  let output = coerceToString(input);
+
+  if (options.ignoreCase) {
+    output = output.toLowerCase();
+  }
+
+  if (options.ignoreWhitespace) {
+    output = output.replace(WHITESPACE_PATTERN, '');
+  }
+
+  if (options.normalizeUnicode && output.normalize) {
+    output = output.normalize('NFC');
+  }
+
+  return output;
+}
+
+/**
+ * Build a character-frequency map for comparison.
+ * @param {string} text
+ * @returns {Map<string, number>}
+ */
+function buildFrequencyMap(text) {
+  const frequency = new Map();
+
+  for (const character of text) {
+    frequency.set(character, (frequency.get(character) || 0) + 1);
+  }
+
+  return frequency;
+}
+
+/**
+ * Compare two frequency maps for equality.
+ * @param {Map<string, number>} left
+ * @param {Map<string, number>} right
+ */
+function mapsAreEqual(left, right) {
+  if (left.size !== right.size) return false;
+
+  for (const [character, count] of left.entries()) {
+    if (right.get(character) !== count) {
+      return false;
+    }
+  }
+
   return true;
 }
 
-// export for node
+/**
+ * Determine whether two inputs are anagrams (identical character counts).
+ * Defaults: case-sensitive; whitespace and punctuation are significant.
+ * Supported options: { ignoreCase, ignoreWhitespace, normalizeUnicode }.
+ * @param {*} a
+ * @param {*} b
+ * @param {object} [options]
+ * @returns {boolean}
+ */
+function isAnagram(a, b, options) {
+  const normalizedOptions = normalizeOptions(options);
+  const left = transformCandidate(a, normalizedOptions);
+  const right = transformCandidate(b, normalizedOptions);
+
+  if (left.length !== right.length) return false;
+  if (left === right) return true;
+
+  const leftFrequency = buildFrequencyMap(left);
+  const rightFrequency = buildFrequencyMap(right);
+
+  return mapsAreEqual(leftFrequency, rightFrequency);
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { isAnagram };
 }

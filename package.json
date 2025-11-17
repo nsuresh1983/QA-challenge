@@ -4,11 +4,29 @@
   "description": "Anagram function + tests for QA Lead challenge",
   "main": "isAnagram.js",
   "scripts": {
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "lint": "npm run test -- --runTestsByPath __tests__/isAnagram.test.js"
   },
   "author": "Suresh Babu",
   "license": "MIT",
+  "keywords": [
+    "qa",
+    "anagram",
+    "challenge"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nsuresh1983/QA-challenge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nsuresh1983/QA-challenge/issues"
+  },
+  "homepage": "https://github.com/nsuresh1983/QA-challenge",
+  "engines": {
+    "node": ">=16"
+  },
   "devDependencies": {
-    "jest": "^29.0.0"
+    "jest": "29.7.0"
   }
 }
