@@ -1,0 +1,14 @@
+{
+  "name": "qvac-anagram-challenge",
+  "version": "1.0.0",
+  "description": "Anagram function + tests for QA Lead challenge",
+  "main": "isAnagram.js",
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "author": "Suresh Babu",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}

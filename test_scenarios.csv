@@ -1,0 +1,121 @@
+Suite,ID,Title,Description,Priority,Type,Preconditions,Steps,Expected Result,Remarks
+Release Verification,RV-01,App Launch (Cold Start),Launch the app on supported OS,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-02,Login (Local Account),Login using local credentials,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-03,Guest Chat Basic,Start a chat in guest mode and get a response,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-04,Local Model Inference,Run a short local model inference (text),High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-05,Image Analysis Basic,Upload an image and get analysis result,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-06,Voice Input Basic,Record short voice input and get transcript,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-07,Offline Mode,Disable network and verify app functions locally,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-08,Save/Load Conversation,Save a conversation and load it back,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-09,Settings Persistence,"Change a setting and restart app, verify persistence",Medium,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-10,Update Check,Check for update workflow does not crash,Medium,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-11,Permissions Prompt,App requests required OS permissions gracefully,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-12,Uninstall/Reinstall,App reinstalls successfully and data isolation holds,Medium,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-13,Basic Accessibility,Keyboard navigation & screen reader launch,High,Accessibility,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-14,High CPU Load Safety,Short stress inference doesn't hang UI,High,Performance,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-15,Disk Space Low Warning,Start app with low disk scenario,Medium,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-16,Crash Recovery,Recover from crash and restore session,High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-17,Licensing/Activation,"If licensing enabled, activation success",High,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-18,Native File Save,Export chat to file and open,Medium,Functional,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-19,Startup Privacy Notice,Privacy notice appears before first use,High,Compliance,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Release Verification,RV-20,Basic Security Scan,App binary signature and integrity check,High,Security,Fresh install on supported OS,"1. Launch app
+2. Perform action",Expected successful behavior without crash,
+Full Regression,FR-01,Conversation Context Carryover,Multi-turn conversation retains context correctly,High,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-02,Model Selection,Switch between local models and verify outputs,High,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-03,Plugin/Connector Isolation,Third-party connectors do not leak data,High,Security,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-04,Image OCR Accuracy,OCR on a variety of images gives expected text,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-05,Voice Recognition Accuracy,Different accents recognition correctness,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-06,Large File Upload,App handles large image/audio files gracefully,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-07,Concurrent Sessions,Multiple chat windows do not interfere,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-08,GPU/CPU Fallback,Runs on CPU if GPU not present and vice versa,High,Compatibility,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-09,Model Size Limit Handling,App warns if model size exceeds storage,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-10,Settings Rollback,Rolling back settings restores defaults safely,Low,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-11,Encryption at Rest,Saved conversations are encrypted on disk,High,Security,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-12,Data Export Formats,Export supports TXT/MD/JSON formats correctly,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-13,Network Interruption during Inference,Handles network flaps without crashing,High,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-14,Multi-language Support,Chat in multiple languages works,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-15,Resource Leak Detection,Run long session and check for leaks,High,Performance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-16,Auto-update Fallback,Failed updates rollback safely,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-17,Role-based Access,Enterprise roles enforce permissions,High,Security/Compliance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-18,Telemetry Opt-in/Opt-out,User telemetry settings respected,High,Compliance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-19,Crash Reporting,Collects crash dumps with user consent,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-20,Accessibility Deep Dive,Screen reader detailed checks,High,Accessibility,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-21,Cache Eviction,Cache behaves correctly under pressure,Medium,Performance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-22,Model Quantization Support,Quantized models run and produce plausible outputs,Medium,Compatibility,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-23,Session Timeout,Idle session handling and lock,Low,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-24,Localization Strings,All UI strings localized and no truncation,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-25,Privacy - Local Only Mode,No external calls occur in local-only mode,High,Security/Privacy,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-26,Plugin Installation/Removal,Install/remove plugin without corrupting app,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-27,User Data Migration,Migrate data between app versions,High,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-28,Performance Baseline,Compare latency vs baseline acceptance,High,Performance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-29,Headless Mode,Run app in headless/test mode for CI,Medium,Integration,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-30,Backup & Restore,Full backup and restore of settings and chats,High,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-31,Concurrent Model Loads,"Load multiple models concurrently, memory check",High,Performance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-32,Anti-tampering,Detects modified binaries/packaging,High,Security,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-33,Credential Storage,Credentials stored securely (OS keystore),High,Security,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-34,Audio Output Devices,Switch between speakers/headsets without restart,Medium,Compatibility,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-35,GPU Driver Mismatch,Graceful error if GPU driver incompatible,Medium,Compatibility,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-36,Rate Limiting UI,UI shows helpful messaging when rate-limited,Low,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-37,Third-party Library Vulnerabilities,Dependencies scanned for CVEs,High,Security,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-38,Installer Permissions,Installer requests only necessary permissions,Medium,Functional,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-39,Energy Consumption,Mobile power profile acceptable during inference,Medium,Performance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
+Full Regression,FR-40,End-to-end Privacy Audit,No PII leaves device in local-only configuration,High,Compliance,App installed; sample models available,"1. Setup
+2. Perform actions",Expected behavior per spec,
